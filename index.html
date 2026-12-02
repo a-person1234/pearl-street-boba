@@ -4,20 +4,48 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pearl Street Boba</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --background: #FFF8F0;
+      --text: #352A2A;
+      --primary: #6FAF7B;
+      --secondary: #E8A6C5;
+      --accent: #F2B84B;
+    }
+
     body {
       margin: 0;
+      max-width: 72rem;
+      margin-inline: auto;
       padding: 1.5rem;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 1rem;
-      line-height: 1.5;
-      color: #222;
-      background: #f7f7f7;
+      font-family: "Nunito", Arial, sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--background);
+    }
+
+    body.wingdings,
+    body.wingdings * {
+      font-family: Wingdings, "Arial Unicode MS", sans-serif;
     }
 
     h1 {
       margin: 0 0 0.35rem;
+      font-family: "Pacifico", cursive;
+      font-weight: 400;
       font-size: 2rem;
+      line-height: 1.2;
+    }
+
+    h2,
+    h3 {
+      font-family: "Pacifico", cursive;
+      font-weight: 400;
+      line-height: 1.3;
     }
 
     header {
@@ -27,13 +55,15 @@
       gap: 1rem;
       margin-bottom: 1.5rem;
       padding-bottom: 1rem;
-      border-bottom: 1px solid #ddd;
+      border-bottom: 1px solid var(--secondary);
     }
 
     .site-name {
-      color: #2f6b3b;
-      font-size: 1.25rem;
-      font-weight: bold;
+      color: var(--text);
+      font-family: "Pacifico", cursive;
+      font-weight: 400;
+      cursor: pointer;
+      font-size: 1.4rem;
       text-decoration: none;
     }
 
@@ -44,56 +74,90 @@
     }
 
     nav a {
-      color: #2f6b3b;
+      color: var(--text);
       font-size: 0.9rem;
       text-decoration: none;
     }
 
     nav a:hover,
     nav a:focus {
+      color: var(--primary);
       text-decoration: underline;
     }
 
     .hero {
       display: flex;
       align-items: center;
-      gap: 1.5rem;
-      margin-bottom: 2rem;
-      padding: 2rem;
-      background: #e7f3e9;
-      border: 1px solid #cfe2d2;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+      padding: 3rem;
+      background: var(--primary);
+      border: 1px solid var(--secondary);
       border-radius: 0.75rem;
+      animation: hero-enter 450ms ease-out both;
+    }
+
+    @keyframes hero-enter {
+      from {
+        opacity: 0;
+        transform: translateY(0.5rem);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .hero-content {
       flex: 1;
+      max-width: 34rem;
     }
 
     .hero h1 {
-      font-size: 2.4rem;
+      margin-bottom: 0.75rem;
+      font-size: clamp(2.6rem, 6vw, 4rem);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      margin-bottom: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      color: var(--text);
+      background: var(--accent);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: bold;
     }
 
     .hero p {
+      font-size: 1.15rem;
       margin-bottom: 1rem;
     }
 
     .hero-button {
       display: inline-block;
       padding: 0.6rem 1rem;
-      color: #fff;
-      background: #2f6b3b;
+      color: var(--background);
+      background: var(--text);
       border-radius: 0.35rem;
+      font-weight: 700;
       text-decoration: none;
+      transition: background-color 160ms ease, transform 160ms ease;
     }
 
     .hero-button:hover,
     .hero-button:focus {
-      background: #24552f;
+      color: var(--text);
+      background: var(--accent);
+    }
+
+    .hero-button:hover {
+      transform: translateY(-2px) scale(1.02);
     }
 
     .hero-image {
-      width: 10rem;
-      height: 10rem;
+      width: 13rem;
+      height: 13rem;
       object-fit: cover;
       border-radius: 0.6rem;
     }
@@ -108,9 +172,16 @@
     .featured-drinks figure {
       margin: 0;
       overflow: hidden;
-      background: #fff;
-      border: 1px solid #ddd;
+      background: var(--background);
+      border: 1px solid var(--secondary);
       border-radius: 0.5rem;
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .featured-drinks figure:hover,
+    .featured-drinks figure:focus-within {
+      transform: translateY(-3px);
+      box-shadow: 0 0.35rem 0.8rem rgba(53, 42, 42, 0.14);
     }
 
     .featured-drinks img {
@@ -124,7 +195,7 @@
     .featured-drinks figcaption {
       padding: 0.75rem 0.75rem 0.85rem;
       font-size: 1rem;
-      font-weight: bold;
+      font-weight: 700;
     }
 
     .featured-drinks figcaption p {
@@ -141,24 +212,24 @@
     .info-block {
       flex: 1;
       padding: 1rem;
-      border: 1px solid #ddd;
+      border: 1px solid var(--primary);
       border-radius: 0.5rem;
-      background: #fff;
+      background: var(--background);
     }
 
     .content-section {
-      margin: 1.5rem 0;
-      padding: 1rem;
-      border: 1px solid #ddd;
+      margin: 2rem 0;
+      padding: 1.5rem;
+      border: 1px solid var(--primary);
       border-radius: 0.5rem;
-      background: #fff;
+      background: var(--background);
     }
 
     footer {
       margin-top: 2rem;
       padding-top: 1rem;
-      border-top: 1px solid #ccc;
-      color: #555;
+      border-top: 1px solid var(--secondary);
+      color: var(--text);
       font-size: 0.9rem;
     }
 
@@ -175,6 +246,17 @@
     .menu-lists h3 {
       margin: 0 0 0.4rem;
       font-size: 1rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero {
+        animation: none;
+      }
+
+      .hero-button,
+      .featured-drinks figure {
+        transition: none;
+      }
     }
 
     @media (max-width: 30rem) {
@@ -208,8 +290,9 @@
     }
 
     h2 {
-      margin: 1.75rem 0 0.5rem;
-      font-size: 1.2rem;
+      margin: 0 0 0.75rem;
+      font-size: 1.6rem;
+      color: var(--primary);
     }
 
     p {
@@ -241,6 +324,7 @@
 
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-content">
+      <span class="hero-badge">Fresh daily</span>
       <h1 id="hero-title">Fresh boba, made for your day.</h1>
       <p>Enjoy handcrafted tea and chewy pearls just steps from campus.</p>
       <a class="hero-button" href="#menu">View the menu</a>
@@ -336,5 +420,12 @@
     <p>Mon-Wed until 8:00 PM · Thu-Fri until 9:00 PM</p>
     <p>&copy; 2026 Pearl Street Boba</p>
   </footer>
+
+  <script>
+    document.querySelector(".site-name").addEventListener("click", function (event) {
+      event.preventDefault();
+      document.body.classList.add("wingdings");
+    });
+  </script>
 </body>
 </html>
